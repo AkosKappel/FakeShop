@@ -13,6 +13,8 @@ FakeShop is a demo online store: search and filter 194 products, save favourites
 
 **Live demo:** https://fakeshop.akoskappel.dev/
 
+**Case study:** [akoskappel.dev/projects/fakeshop](https://akoskappel.dev/projects/fakeshop)
+
 ![Home page](./screenshots/home.png)
 
 ## Features
