@@ -29,6 +29,7 @@ import {
   boughtTogether,
   categoryName,
   finalPrice,
+  isLowStock,
   isOnSale,
 } from '../lib/catalog';
 import { formatDate, formatPrice, pluralize } from '../lib/format';
@@ -172,12 +173,12 @@ function ProductDetails({
             </p>
 
             <p
-              className={`flex items-center gap-2 text-sm font-semibold ${soldOut ? 'text-zinc-500' : product.stock <= 5 ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}`}
+              className={`flex items-center gap-2 text-sm font-semibold ${soldOut ? 'text-zinc-500' : isLowStock(product) ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}`}
             >
               <LuPackage className="size-4" aria-hidden="true" />
               {soldOut
                 ? 'Out of stock'
-                : product.stock <= 5
+                : isLowStock(product)
                   ? `Only ${product.stock} left in stock`
                   : `In stock (${product.stock} available)`}
               {inCart > 0 && (

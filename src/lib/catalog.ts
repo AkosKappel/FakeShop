@@ -8,6 +8,11 @@ export function isOnSale(product: Pick<ProductSummary, 'discountPercentage'>) {
   return product.discountPercentage >= SALE_THRESHOLD;
 }
 
+/** In stock, but few enough left to warn about. */
+export function isLowStock(product: Pick<ProductSummary, 'stock'>) {
+  return product.stock > 0 && product.stock <= 5;
+}
+
 export function finalPrice(
   product: Pick<ProductSummary, 'price' | 'discountPercentage'>
 ): number {

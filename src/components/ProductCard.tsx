@@ -6,7 +6,7 @@ import Rating from './Rating';
 import WishlistButton from './WishlistButton';
 import { productImageTransition, type ProductSummary } from '../lib/api';
 import { addToCartWithToast } from '../lib/cart';
-import { categoryName, isOnSale } from '../lib/catalog';
+import { categoryName, isLowStock, isOnSale } from '../lib/catalog';
 import { formatPercent } from '../lib/format';
 
 interface ProductCardProps {
@@ -17,7 +17,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, priority }: ProductCardProps) {
   const soldOut = product.stock <= 0;
-  const lowStock = !soldOut && product.stock <= 5;
+  const lowStock = isLowStock(product);
   const href = `/products/${product.id}`;
   const opening = useViewTransitionState(href);
 

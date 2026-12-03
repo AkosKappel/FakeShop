@@ -4,6 +4,7 @@ import { LuPackage } from 'react-icons/lu';
 import Breadcrumbs from '../components/Breadcrumbs';
 import EmptyState from '../components/EmptyState';
 import OrderDetails from '../components/OrderDetails';
+import { cartSummary } from '../lib/cart';
 import { formatDate, formatPrice, pluralize } from '../lib/format';
 import { ordersStore, useOrders } from '../lib/orders';
 
@@ -66,10 +67,7 @@ export default function OrdersPage() {
                     <span className="text-sm text-zinc-500 dark:text-zinc-400">
                       {formatDate(order.placedAt)} ·{' '}
                       {pluralize(
-                        order.lines.reduce(
-                          (sum, line) => sum + line.quantity,
-                          0
-                        ),
+                        cartSummary(order.lines).count,
                         'item',
                         'items'
                       )}
