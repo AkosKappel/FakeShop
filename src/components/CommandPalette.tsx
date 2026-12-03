@@ -184,7 +184,7 @@ export default function CommandPalette() {
             </li>
           ))}
         </ul>
-        <p className="hidden border-t border-zinc-200 px-4 py-2 text-xs text-zinc-500 sm:block dark:border-zinc-800 dark:text-zinc-400 [&_kbd]:rounded [&_kbd]:bg-zinc-100 [&_kbd]:px-1.5 [&_kbd]:py-0.5 [&_kbd]:font-sans dark:[&_kbd]:bg-zinc-800">
+        <p className="hidden border-t border-zinc-200 px-4 py-2 text-xs text-zinc-500 sm:block dark:border-zinc-800 dark:text-zinc-400 [&_kbd]:rounded [&_kbd]:bg-zinc-100 [&_kbd]:px-1.5 [&_kbd]:py-0.5 [&_kbd]:font-sans [&_kbd]:text-zinc-700 dark:[&_kbd]:bg-zinc-800 dark:[&_kbd]:text-zinc-300">
           <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to open,{' '}
           <kbd>Esc</kbd> to close
         </p>
