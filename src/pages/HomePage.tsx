@@ -123,6 +123,10 @@ export default function HomePage() {
               <img
                 src={product.thumbnail}
                 alt=""
+                width={176}
+                height={176}
+                // Hidden below lg; lazy images that are not displayed are not fetched.
+                loading="lazy"
                 className="size-full object-contain"
               />
             </div>
