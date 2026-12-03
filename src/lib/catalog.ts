@@ -217,13 +217,22 @@ export function paginate<T>(items: T[], page: number, size = PAGE_SIZE) {
   };
 }
 
+/** How many items have each value of `key`; items without one are skipped. */
+export function countBy<T>(
+  items: T[],
+  key: (item: T) => string | undefined
+): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const item of items) {
+    const value = key(item);
+    if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
+  return counts;
+}
+
 /** Brands present in a product list, most common first. */
 export function brandsOf(products: ProductSummary[]): string[] {
-  const counts = new Map<string, number>();
-  for (const { brand } of products) {
-    if (brand) counts.set(brand, (counts.get(brand) ?? 0) + 1);
-  }
-  return [...counts]
+  return [...countBy(products, (p) => p.brand)]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([brand]) => brand);
 }
