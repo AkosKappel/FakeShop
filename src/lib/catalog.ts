@@ -1,8 +1,8 @@
 import type { ProductSummary } from './api';
 
 // Discounts below this are shown as the regular price, so "on sale" means something.
-export const SALE_THRESHOLD = 10;
-export const PAGE_SIZE = 24;
+const SALE_THRESHOLD = 10;
+const PAGE_SIZE = 24;
 
 export function isOnSale(product: Pick<ProductSummary, 'discountPercentage'>) {
   return product.discountPercentage >= SALE_THRESHOLD;
@@ -15,7 +15,7 @@ export function finalPrice(
   return Math.round(product.price * (100 - product.discountPercentage)) / 100;
 }
 
-export interface CategoryGroup {
+interface CategoryGroup {
   name: string;
   slug: string;
   categories: string[];
@@ -266,7 +266,7 @@ const COMPLEMENTS: Record<string, string[]> = {
   vehicle: ['mobile-accessories', 'sunglasses'],
 };
 
-export const BOUGHT_TOGETHER_COUNT = 2;
+const BOUGHT_TOGETHER_COUNT = 2;
 const PICK_FROM_TOP = 3;
 
 /**

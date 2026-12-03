@@ -4,7 +4,7 @@ import { createLocalStore, createStore, useStore } from './store';
 import { pluralize } from './format';
 import { toast } from './toast';
 
-export const MAX_QUANTITY = 99;
+const MAX_QUANTITY = 99;
 
 export interface CartLine {
   id: number;

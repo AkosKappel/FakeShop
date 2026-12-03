@@ -4,23 +4,17 @@ import { LuSearch, LuX } from 'react-icons/lu';
 
 import { getCatalog } from '../lib/api';
 
-export default function SearchBox({ onSearch }: { onSearch?: () => void }) {
+export default function SearchBox() {
   const [params] = useSearchParams();
   const { pathname } = useLocation();
   const currentQuery = pathname === '/products' ? (params.get('q') ?? '') : '';
   return (
     // Remount when the URL query changes so the box always shows it.
-    <SearchForm key={currentQuery} initial={currentQuery} onSearch={onSearch} />
+    <SearchForm key={currentQuery} initial={currentQuery} />
   );
 }
 
-function SearchForm({
-  initial,
-  onSearch,
-}: {
-  initial: string;
-  onSearch?: () => void;
-}) {
+function SearchForm({ initial }: { initial: string }) {
   const [query, setQuery] = useState(initial);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const listId = useId();
@@ -34,12 +28,7 @@ function SearchForm({
   };
 
   return (
-    <Form
-      action="/products"
-      role="search"
-      className="relative w-full"
-      onSubmit={onSearch}
-    >
+    <Form action="/products" role="search" className="relative w-full">
       <label htmlFor={`${listId}-input`} className="sr-only">
         Search products
       </label>

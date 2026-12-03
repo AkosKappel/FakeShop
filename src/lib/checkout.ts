@@ -10,7 +10,7 @@ export const DELIVERY_METHODS = {
 
 export type DeliveryMethod = keyof typeof DELIVERY_METHODS;
 
-export const PROMO_CODES: Record<
+const PROMO_CODES: Record<
   string,
   { description: string; percentOff?: number; freeShipping?: boolean }
 > = {

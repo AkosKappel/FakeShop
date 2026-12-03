@@ -6,7 +6,7 @@ export const wishlistStore = createLocalStore<number[]>(
   'fakeshop:wishlist',
   []
 );
-export const recentStore = createLocalStore<number[]>('fakeshop:recent', []);
+const recentStore = createLocalStore<number[]>('fakeshop:recent', []);
 
 export function useWishlist() {
   return useStore(wishlistStore);

@@ -45,7 +45,7 @@ export interface Product extends ProductSummary {
   reviews: Review[];
 }
 
-export class ApiError extends Error {
+class ApiError extends Error {
   readonly status: number;
 
   constructor(status: number, path: string) {

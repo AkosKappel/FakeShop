@@ -19,7 +19,7 @@ export default function ProductGrid({
   );
 }
 
-export function ProductCardSkeleton() {
+function ProductCardSkeleton() {
   return (
     <div className="card flex w-full animate-pulse flex-col overflow-hidden">
       <div className="aspect-square bg-zinc-200 dark:bg-zinc-800" />
