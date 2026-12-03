@@ -1,9 +1,9 @@
-import { useId, type ReactNode } from 'react';
-import { useForm, useWatch, type FieldError } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router';
 import { LuCheck, LuLock, LuShoppingBag } from 'react-icons/lu';
 
 import EmptyState from '../components/EmptyState';
+import Field from '../components/Field';
 import { useSession, type User } from '../lib/auth';
 import OrderSummary from '../components/OrderSummary';
 import { cart, useCart } from '../lib/cart';
@@ -80,56 +80,6 @@ function accountAddress(user?: User): Partial<ShippingAddress> {
     zip: user.address.postalCode,
     ...(country && { country: country.code }),
   };
-}
-
-function Field({
-  label,
-  error,
-  hint,
-  className = '',
-  children,
-}: {
-  label: string;
-  error?: FieldError;
-  hint?: string;
-  className?: string;
-  children: (props: {
-    id: string;
-    'aria-invalid'?: boolean;
-    'aria-describedby'?: string;
-  }) => ReactNode;
-}) {
-  const id = useId();
-  const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
-  return (
-    <div className={className}>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium">
-        {label}
-      </label>
-      {children({
-        id,
-        'aria-invalid': error ? true : undefined,
-        'aria-describedby': describedBy,
-      })}
-      {error ? (
-        <p
-          id={`${id}-error`}
-          className="mt-1 text-sm text-red-600 dark:text-red-400"
-        >
-          {error.message}
-        </p>
-      ) : (
-        hint && (
-          <p
-            id={`${id}-hint`}
-            className="mt-1 text-xs text-zinc-500 dark:text-zinc-400"
-          >
-            {hint}
-          </p>
-        )
-      )}
-    </div>
-  );
 }
 
 function Steps() {
@@ -281,7 +231,7 @@ export default function CheckoutPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
                 label="Email"
-                error={errors.email}
+                error={errors.email?.message}
                 hint="Only used on this page. No email is sent."
                 className="sm:col-span-2"
               >
@@ -303,7 +253,7 @@ export default function CheckoutPage() {
               </Field>
               <Field
                 label="Full name"
-                error={errors.fullName}
+                error={errors.fullName?.message}
                 className="sm:col-span-2"
               >
                 {(props) => (
@@ -317,7 +267,7 @@ export default function CheckoutPage() {
               </Field>
               <Field
                 label="Street address"
-                error={errors.address}
+                error={errors.address?.message}
                 className="sm:col-span-2"
               >
                 {(props) => (
@@ -329,7 +279,7 @@ export default function CheckoutPage() {
                   />
                 )}
               </Field>
-              <Field label="City" error={errors.city}>
+              <Field label="City" error={errors.city?.message}>
                 {(props) => (
                   <input
                     {...props}
@@ -339,7 +289,7 @@ export default function CheckoutPage() {
                   />
                 )}
               </Field>
-              <Field label="Postal code" error={errors.zip}>
+              <Field label="Postal code" error={errors.zip?.message}>
                 {(props) => (
                   <input
                     {...props}
@@ -357,7 +307,7 @@ export default function CheckoutPage() {
               </Field>
               <Field
                 label="Country"
-                error={errors.country}
+                error={errors.country?.message}
                 className="sm:col-span-2"
               >
                 {(props) => (
@@ -450,7 +400,7 @@ export default function CheckoutPage() {
             <div className="grid gap-4 sm:grid-cols-4">
               <Field
                 label="Card number"
-                error={errors.cardNumber}
+                error={errors.cardNumber?.message}
                 className="sm:col-span-2"
               >
                 {(props) => (
@@ -474,7 +424,7 @@ export default function CheckoutPage() {
                   />
                 )}
               </Field>
-              <Field label="Expiry (MM/YY)" error={errors.expiry}>
+              <Field label="Expiry (MM/YY)" error={errors.expiry?.message}>
                 {(props) => (
                   <input
                     {...props}
@@ -492,7 +442,7 @@ export default function CheckoutPage() {
                   />
                 )}
               </Field>
-              <Field label="CVC" error={errors.cvv}>
+              <Field label="CVC" error={errors.cvv?.message}>
                 {(props) => (
                   <input
                     {...props}

@@ -10,6 +10,7 @@ import {
 
 import Breadcrumbs from '../components/Breadcrumbs';
 import EmptyState from '../components/EmptyState';
+import Field from '../components/Field';
 import OrderSummary from '../components/OrderSummary';
 import QuantityPicker from '../components/QuantityPicker';
 import { cart, useCart, type CartLine } from '../lib/cart';
@@ -105,32 +106,23 @@ function PromoCodeForm() {
 
   return (
     <form onSubmit={apply} noValidate>
-      <label htmlFor="promo-code" className="mb-1 block text-sm font-medium">
-        Promo code
-      </label>
-      <div className="flex gap-2">
-        <input
-          id="promo-code"
-          name="code"
-          autoComplete="off"
-          autoCapitalize="characters"
-          placeholder="FAKE10"
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? 'promo-error' : undefined}
-          className="field uppercase placeholder:normal-case"
-        />
-        <button type="submit" className="btn-secondary">
-          Apply
-        </button>
-      </div>
-      {error && (
-        <p
-          id="promo-error"
-          className="mt-1 text-sm text-red-600 dark:text-red-400"
-        >
-          {error}
-        </p>
-      )}
+      <Field label="Promo code" error={error}>
+        {(props) => (
+          <div className="flex gap-2">
+            <input
+              {...props}
+              name="code"
+              autoComplete="off"
+              autoCapitalize="characters"
+              placeholder="FAKE10"
+              className="field uppercase placeholder:normal-case"
+            />
+            <button type="submit" className="btn-secondary">
+              Apply
+            </button>
+          </div>
+        )}
+      </Field>
     </form>
   );
 }
