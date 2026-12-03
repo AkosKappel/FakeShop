@@ -202,6 +202,12 @@ test('wishlist saves products', async ({ page }) => {
   await expect(
     page.getByRole('link', { name: 'Essence Mascara Lash Princess' })
   ).toBeVisible();
+
+  await page.getByRole('button', { name: 'Add all to cart' }).click();
+  await expect(page.getByRole('status')).toContainText(
+    '1 product added to your cart'
+  );
+  await expect(cartLink(page)).toHaveAccessibleName('Cart, 1 item');
 });
 
 test('compare products side by side', async ({ page }) => {

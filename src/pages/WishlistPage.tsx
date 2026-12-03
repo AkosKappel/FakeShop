@@ -5,26 +5,14 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import EmptyState from '../components/EmptyState';
 import ProductGrid from '../components/ProductGrid';
 import type { ProductSummary } from '../lib/api';
-import { cart } from '../lib/cart';
+import { addAllToCartWithToast } from '../lib/cart';
 import { pluralize } from '../lib/format';
 import { pickByIds, useWishlist, wishlistStore } from '../lib/lists';
-import { toast } from '../lib/toast';
 
 export default function WishlistPage() {
   const { catalog } = useLoaderData<{ catalog: ProductSummary[] }>();
   const products = pickByIds(catalog, useWishlist());
   const available = products.filter((product) => product.stock > 0);
-
-  const addAllToCart = () => {
-    available.forEach((product) => cart.add(product));
-    toast(
-      `${pluralize(available.length, 'item', 'items')} added to your cart`,
-      {
-        label: 'View cart',
-        to: '/cart',
-      }
-    );
-  };
 
   return (
     <>
@@ -52,7 +40,7 @@ export default function WishlistPage() {
             <button
               type="button"
               className="btn-primary"
-              onClick={addAllToCart}
+              onClick={() => addAllToCartWithToast(available)}
               disabled={available.length === 0}
             >
               Add all to cart
