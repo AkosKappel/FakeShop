@@ -7,7 +7,5 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {
     include: ['src/**/*.test.ts'],
-    // The stores read localStorage and listen to window events.
-    environment: 'jsdom',
   },
 });
