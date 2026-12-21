@@ -86,7 +86,7 @@ pnpm test:e2e
 
 ## Deployment
 
-Every push and pull request runs [the workflow](.github/workflows/deploy.yml). Three jobs run in parallel, each with its own build: format check, lint, type check and unit tests; end-to-end tests; and the Lighthouse budget. Pushes to `main` then deploy `dist` to GitHub Pages once all of them pass.
+Every push and pull request runs [the workflow](.github/workflows/deploy.yml). The build job runs the format check, lint, type check and unit tests, then builds `dist` once. End-to-end tests and the Lighthouse budget then run in parallel on that same build, and pushes to `main` deploy it to GitHub Pages once all of them pass.
 
 ## License
 
