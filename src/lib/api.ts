@@ -1,7 +1,7 @@
-const API_URL = 'https://dummyjson.com';
+export const API_URL = 'https://dummyjson.com';
 // A copy of the same data, saved by scripts/build-data.js.
 const SNAPSHOT_URL = `${import.meta.env.BASE_URL}data/products.json`;
-const TIMEOUT = 8000;
+export const TIMEOUT = 8000;
 
 const SUMMARY_FIELDS = [
   'title',

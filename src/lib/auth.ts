@@ -1,6 +1,6 @@
+import { API_URL, TIMEOUT } from './api';
 import { createLocalStore, useStore } from './store';
 
-const API_URL = 'https://dummyjson.com';
 const SESSION_MINUTES = 60;
 
 /** Published by DummyJSON for demos: https://dummyjson.com/docs/auth */
@@ -37,6 +37,8 @@ export function useSession() {
   return useStore(sessionStore);
 }
 
+const SIGN_IN_FAILED = 'Signing in failed, please try again';
+
 export class AuthError extends Error {
   readonly status: number;
 
@@ -69,9 +71,10 @@ function toUser(data: User): User {
 async function fetchMe(accessToken: string): Promise<User> {
   const response = await fetch(`${API_URL}/auth/me`, {
     headers: { Authorization: `Bearer ${accessToken}` },
+    signal: AbortSignal.timeout(TIMEOUT),
   });
   if (!response.ok) {
-    throw new AuthError(response.status, 'Your session has expired');
+    throw new AuthError(response.status, SIGN_IN_FAILED);
   }
   return toUser(await response.json());
 }
@@ -85,13 +88,12 @@ export async function signIn(username: string, password: string) {
       password,
       expiresInMins: SESSION_MINUTES,
     }),
+    signal: AbortSignal.timeout(TIMEOUT),
   });
   if (!response.ok) {
     throw new AuthError(
       response.status,
-      response.status === 400
-        ? 'Wrong username or password'
-        : 'Signing in failed, please try again'
+      response.status === 400 ? 'Wrong username or password' : SIGN_IN_FAILED
     );
   }
   const { accessToken } = (await response.json()) as { accessToken: string };
@@ -114,11 +116,11 @@ export async function refreshSession(): Promise<Session | null> {
     sessionStore.set(fresh);
     return fresh;
   } catch (error) {
-    if (error instanceof AuthError) {
+    if (error instanceof AuthError && error.status === 401) {
       signOut();
       return null;
     }
-    // Offline or API down: keep the session and show what we have.
+    // Offline, or the API is down or slow: keep the session and show what we have.
     return session;
   }
 }
