@@ -145,7 +145,7 @@ export function parseFilters(params: URLSearchParams): Filters {
     minRating: positiveNumber(params.get('rating')),
     inStock: params.get('stock') === '1',
     onSale: params.get('sale') === '1',
-    sort: sort in SORT_OPTIONS ? (sort as SortKey) : 'featured',
+    sort: Object.hasOwn(SORT_OPTIONS, sort) ? (sort as SortKey) : 'featured',
     page: Math.max(page, 1),
   };
 }

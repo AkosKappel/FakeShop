@@ -80,6 +80,11 @@ describe('parseFilters', () => {
     expect(filters.sort).toBe('featured');
     expect(filters.page).toBe(1);
   });
+
+  it('ignores sort values that only exist on the object prototype', () => {
+    const filters = parseFilters(new URLSearchParams('sort=toString'));
+    expect(filters.sort).toBe('featured');
+  });
 });
 
 describe('search and filters', () => {
