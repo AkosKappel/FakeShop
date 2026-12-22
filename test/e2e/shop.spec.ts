@@ -401,3 +401,33 @@ test('frequently bought together adds all items', async ({ page }) => {
   );
   await expect(cartLink(page)).toHaveAccessibleName('Cart, 3 items');
 });
+
+test('a review can be written, edited and deleted', async ({ page }) => {
+  await page.goto('products/1');
+  const reviews = page.getByRole('region', { name: 'Customer reviews' });
+  await reviews.getByRole('button', { name: 'Write a review' }).click();
+  await reviews.locator('label', { hasText: '4 stars' }).click();
+  await reviews.getByRole('button', { name: 'Save review' }).click();
+  await expect(
+    reviews.getByText('Write a few words about the product')
+  ).toBeVisible();
+  await expectNoA11yViolations(page);
+
+  await reviews.getByLabel('Your review').fill('Stays on all day');
+  await reviews.getByRole('button', { name: 'Save review' }).click();
+  await page.reload();
+  const own = reviews.getByRole('listitem').filter({ hasText: 'Your review' });
+  await expect(own).toContainText('Stays on all day');
+  await expect(own).toContainText('4.0');
+
+  await own.getByRole('button', { name: 'Edit' }).click();
+  await reviews.getByLabel('Your review').fill('Washed off in the rain');
+  await reviews.getByRole('button', { name: 'Save review' }).click();
+  await expect(own).toContainText('Washed off in the rain');
+  await expectNoA11yViolations(page);
+
+  await own.getByRole('button', { name: 'Delete' }).click();
+  await expect(own).toBeHidden();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(own).toBeVisible();
+});

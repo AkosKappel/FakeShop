@@ -15,6 +15,7 @@ import CompareButton from '../components/CompareButton';
 import Price from '../components/Price';
 import ProductGallery from '../components/ProductGallery';
 import ProductRail from '../components/ProductRail';
+import ProductReviews from '../components/ProductReviews';
 import QuantityPicker from '../components/QuantityPicker';
 import Rating from '../components/Rating';
 import WishlistButton from '../components/WishlistButton';
@@ -32,8 +33,9 @@ import {
   isLowStock,
   isOnSale,
 } from '../lib/catalog';
-import { formatDate, formatPrice, pluralize } from '../lib/format';
+import { formatPrice, pluralize } from '../lib/format';
 import { markViewed, pickByIds, useRecentlyViewed } from '../lib/lists';
+import { useOwnReview } from '../lib/reviews';
 import { toast } from '../lib/toast';
 
 interface LoaderData {
@@ -83,6 +85,8 @@ function ProductDetails({
   const inCart =
     useCart().lines.find((line) => line.id === product.id)?.quantity ?? 0;
   const recentIds = useRecentlyViewed();
+  const reviewCount =
+    product.reviews.length + (useOwnReview(product.id) ? 1 : 0);
 
   useEffect(() => markViewed(product.id), [product.id]);
 
@@ -154,7 +158,7 @@ function ProductDetails({
                 <Rating
                   rating={product.rating}
                   size="md"
-                  label={pluralize(product.reviews.length, 'review', 'reviews')}
+                  label={pluralize(reviewCount, 'review', 'reviews')}
                 />
               </a>
             </div>
@@ -261,33 +265,8 @@ function ProductDetails({
         />
       )}
 
-      <section
-        id="reviews"
-        aria-labelledby="reviews-heading"
-        className="scroll-mt-32"
-      >
-        <h2 id="reviews-heading" className="mb-4 text-xl font-bold sm:text-2xl">
-          Customer reviews
-        </h2>
-        {product.reviews.length === 0 ? (
-          <p className="text-zinc-600 dark:text-zinc-400">No reviews yet.</p>
-        ) : (
-          <ul className="grid gap-4 md:grid-cols-3">
-            {product.reviews.map((review) => (
-              <li
-                key={`${review.reviewerName}-${review.date}-${review.comment}`}
-                className="card space-y-2 p-5"
-              >
-                <Rating rating={review.rating} />
-                <p className="font-medium">“{review.comment}”</p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  {review.reviewerName} · {formatDate(review.date)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      {/* The key closes an open form when moving to another product. */}
+      <ProductReviews key={product.id} product={product} />
 
       <ProductRail
         title={`More in ${categoryName(product.category)}`}

@@ -12,7 +12,7 @@ export default function Rating({ rating, label, size = 'sm' }: RatingProps) {
   const stars = (className: string) => (
     <span className={`flex ${className}`}>
       {Array.from({ length: 5 }, (_, i) => (
-        <LuStar key={i} className={`${star} fill-current`} />
+        <LuStar key={i} className={`${star} shrink-0 fill-current`} />
       ))}
     </span>
   );
