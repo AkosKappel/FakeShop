@@ -43,7 +43,7 @@ export default function CheckoutAddress({
         <Field
           label="Email"
           error={errors.email?.message}
-          hint="Only used on this page. No email is sent."
+          hint="Saved with the order in this browser only. No email is sent."
           className="sm:col-span-2"
         >
           {(props) => (
