@@ -1,4 +1,5 @@
 dist
 pnpm-lock.yaml
+public/data
 BACKLOG.md
 .worktrees

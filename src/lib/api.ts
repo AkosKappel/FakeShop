@@ -1,4 +1,7 @@
 const API_URL = 'https://dummyjson.com';
+// A copy of the same data, saved by scripts/build-data.js.
+const SNAPSHOT_URL = `${import.meta.env.BASE_URL}data/products.json`;
+const TIMEOUT = 8000;
 
 const SUMMARY_FIELDS = [
   'title',
@@ -59,17 +62,36 @@ const cache = new Map<string, Promise<unknown>>();
 
 // Responses are cached for the lifetime of the tab: the demo data never
 // changes, and back/forward navigation should not refetch.
-function getJson<T>(path: string): Promise<T> {
-  let request = cache.get(path) as Promise<T> | undefined;
+function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
+  let request = cache.get(key) as Promise<T> | undefined;
   if (!request) {
-    request = fetch(API_URL + path).then((response) => {
-      if (!response.ok) throw new ApiError(response.status, path);
-      return response.json() as Promise<T>;
-    });
-    cache.set(path, request);
-    request.catch(() => cache.delete(path));
+    request = load();
+    cache.set(key, request);
+    request.catch(() => cache.delete(key));
   }
   return request;
+}
+
+async function fetchJson<T>(url: string): Promise<T> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT) });
+  if (!response.ok) throw new ApiError(response.status, url);
+  return response.json() as Promise<T>;
+}
+
+const getSnapshot = () =>
+  cached(SNAPSHOT_URL, () => fetchJson<{ products: Product[] }>(SNAPSHOT_URL));
+
+/** Asks the API, and uses the saved copy when it is down, slow or offline. */
+function getWithFallback<T>(
+  path: string,
+  fromSnapshot: (products: Product[]) => T
+): Promise<T> {
+  return cached(path, () =>
+    fetchJson<T>(API_URL + path).catch(async (error) => {
+      if (isNotFound(error)) throw error;
+      return fromSnapshot((await getSnapshot()).products);
+    })
+  );
 }
 
 // The whole catalog is about 8 kB gzipped, so lists, search, filters and
@@ -77,8 +99,9 @@ function getJson<T>(path: string): Promise<T> {
 let loadedCatalog: ProductSummary[] | undefined;
 
 export async function getCatalog(): Promise<ProductSummary[]> {
-  const data = await getJson<{ products: ProductSummary[] }>(
-    `/products?limit=0&select=${SUMMARY_FIELDS}`
+  const data = await getWithFallback<{ products: ProductSummary[] }>(
+    `/products?limit=0&select=${SUMMARY_FIELDS}`,
+    (products) => ({ products })
   );
   loadedCatalog = data.products;
   return data.products;
@@ -93,7 +116,12 @@ export function peekProduct(id: string | number): ProductSummary | undefined {
 export const productImageTransition = (id: number) => `product-image-${id}`;
 
 export function getProduct(id: string | number): Promise<Product> {
-  return getJson<Product>(`/products/${encodeURIComponent(id)}`);
+  const path = `/products/${encodeURIComponent(id)}`;
+  return getWithFallback(path, (products) => {
+    const product = products.find((p) => String(p.id) === String(id));
+    if (!product) throw new ApiError(404, path);
+    return product;
+  });
 }
 
 export function getProducts(ids: number[]): Promise<Product[]> {

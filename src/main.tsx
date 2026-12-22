@@ -16,6 +16,14 @@ for (const key of ['checkoutFormData', 'cart']) {
 // Windows has no flag emoji; this loads a small self-hosted flag font there only.
 polyfillCountryFlagEmojis('Twemoji Country Flags', flagFontUrl);
 
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register(`${import.meta.env.BASE_URL}sw.js`)
+      .catch((error) => console.warn('Offline support is off', error));
+  });
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <RouterProvider router={router} />

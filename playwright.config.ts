@@ -12,6 +12,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4174/',
     trace: 'retain-on-failure',
+    // Requests made by a service worker bypass the API mocks; offline.spec.ts turns it on.
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
