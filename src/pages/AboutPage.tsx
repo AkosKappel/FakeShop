@@ -20,8 +20,11 @@ import {
   LuShoppingBag,
   LuShoppingCart,
   LuSmartphone,
+  LuStar,
   LuTag,
+  LuTruck,
   LuUser,
+  LuWifiOff,
 } from 'react-icons/lu';
 
 import { LogoMark } from '../components/Logo';
@@ -85,7 +88,17 @@ const FEATURES: { icon: IconType; title: string; text: string }[] = [
   {
     icon: LuHeart,
     title: 'Wishlist and history',
-    text: 'Save products for later, see what you viewed recently and revisit past orders.',
+    text: 'Save products for later and see what you viewed recently.',
+  },
+  {
+    icon: LuTruck,
+    title: 'Tracking and returns',
+    text: 'Follow an order from placed to delivered, send items back within their return window or buy them again.',
+  },
+  {
+    icon: LuStar,
+    title: 'Your own reviews',
+    text: 'Rate a product and write a review, then edit or delete it whenever you like.',
   },
   {
     icon: LuScale,
@@ -111,6 +124,11 @@ const FEATURES: { icon: IconType; title: string; text: string }[] = [
     icon: LuSmartphone,
     title: 'Made for every screen',
     text: 'Swipeable product rows, a filter drawer, a sticky add-to-cart bar, and installable as an app.',
+  },
+  {
+    icon: LuWifiOff,
+    title: 'Works offline',
+    text: 'After the first visit the shop opens without a connection, from a saved copy of the catalog.',
   },
 ];
 
@@ -163,6 +181,10 @@ const CHANGELOG = [
   {
     date: '2026-10',
     text: 'Rebuilt: 194 products from DummyJSON, search, filters, wishlist, order history, new design with dark mode, accessibility pass, tests and CI.',
+  },
+  {
+    date: '2026-12',
+    text: 'Order tracking, returns, buy again, own reviews, offline support, and a page address with a link preview for every product.',
   },
 ];
 
@@ -225,7 +247,7 @@ export default function AboutPage() {
           {
             title: 'Where your data goes',
             items: [
-              'Nowhere. Cart, wishlist and orders stay in this browser (localStorage)',
+              'Nowhere. Cart, wishlist, orders and reviews stay in this browser (localStorage)',
               'Card details are never saved, only the last 4 digits of an order',
               'Signing in is optional; only your name, email and address are kept, with a token that expires after an hour',
               'No cookies, no tracking',
@@ -245,7 +267,7 @@ export default function AboutPage() {
       </div>
 
       <Section id="features" title="What you can do">
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <li key={title} className="card p-5">
               <Icon
@@ -310,7 +332,8 @@ export default function AboutPage() {
               icon: LuPackage,
               text: (
                 <>
-                  Place an order, then find it again under{' '}
+                  Place an order and skip to its delivery to try a return. You
+                  find it again under{' '}
                   <Link to="/orders" className="link">
                     Your orders
                   </Link>
@@ -344,8 +367,9 @@ export default function AboutPage() {
           </a>{' '}
           and cached, so search, filters and paging run instantly in the
           browser. Product pages load their details on demand and show a
-          skeleton meanwhile. Cart, wishlist, orders and theme live in small
-          stores saved to localStorage.
+          skeleton meanwhile. When the API is down or you are offline, the shop
+          uses a saved copy of the catalog. Cart, wishlist, orders, reviews and
+          theme live in small stores saved to localStorage.
         </p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {STACK.map((item) => (
