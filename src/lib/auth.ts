@@ -124,3 +124,19 @@ export async function refreshSession(): Promise<Session | null> {
     return session;
   }
 }
+
+/**
+ * The path to open after signing in, or null when it could leave the shop.
+ * Browsers read "/\host" and "/<tab>/host" as "//host", so the parsed URL is
+ * checked instead of the text.
+ */
+export function sameSitePath(path: string | null): string | null {
+  if (!path?.startsWith('/') || !URL.canParse(path, location.origin)) {
+    return null;
+  }
+  const url = new URL(path, location.origin);
+  if (url.origin !== location.origin || url.pathname.startsWith('//')) {
+    return null;
+  }
+  return url.pathname + url.search + url.hash;
+}

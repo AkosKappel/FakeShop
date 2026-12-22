@@ -23,6 +23,7 @@ import {
   AuthError,
   DEMO_ACCOUNT,
   refreshSession,
+  sameSitePath,
   sessionStore,
   signIn,
   signOut,
@@ -48,11 +49,8 @@ export async function action({ request }: ActionFunctionArgs) {
     if (error instanceof AuthError) return { error: error.message };
     return { error: 'Could not reach the sign-in service, please try again' };
   }
-  // Only same-site paths, so the redirect cannot be abused to leave the shop.
   const next = new URL(request.url).searchParams.get('next');
-  return redirect(
-    next?.startsWith('/') && !next.startsWith('//') ? next : '/account'
-  );
+  return redirect(sameSitePath(next) ?? '/account');
 }
 
 function SignInForm({ expired }: { expired: boolean }) {
