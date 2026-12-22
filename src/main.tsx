@@ -9,8 +9,12 @@ import { router } from './router';
 
 // The 2024 version kept the whole checkout form, card number included, in
 // localStorage. Remove it (and the old cart format) from returning browsers.
-for (const key of ['checkoutFormData', 'cart']) {
-  localStorage.removeItem(key);
+try {
+  for (const key of ['checkoutFormData', 'cart']) {
+    localStorage.removeItem(key);
+  }
+} catch {
+  // Storage is blocked, so there is nothing to remove.
 }
 
 // Windows has no flag emoji; this loads a small self-hosted flag font there only.
