@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { LuPackage } from 'react-icons/lu';
 
@@ -6,10 +7,11 @@ import EmptyState from '../components/EmptyState';
 import OrderDetails from '../components/OrderDetails';
 import { cartSummary } from '../lib/cart';
 import { formatDate, formatPrice, pluralize } from '../lib/format';
-import { ordersStore, useOrders } from '../lib/orders';
+import { buyAgain, orderStatus, ordersStore, useOrders } from '../lib/orders';
 
 export default function OrdersPage() {
   const orders = useOrders();
+  const [now] = useState(() => Date.now());
 
   const clearHistory = () => {
     if (window.confirm('Delete all demo orders from this browser?')) {
@@ -51,7 +53,8 @@ export default function OrdersPage() {
           }
         >
           <p>
-            Orders you place appear here, with their details and delivery dates.
+            Orders you place appear here, with tracking, returns and a button to
+            buy the same items again.
           </p>
         </EmptyState>
       ) : (
@@ -73,7 +76,10 @@ export default function OrdersPage() {
                       )}
                     </span>
                   </span>
-                  <span className="flex items-center gap-4">
+                  <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                      {orderStatus(order, now)}
+                    </span>
                     <span className="font-bold">
                       {formatPrice(order.totals.total)}
                     </span>
@@ -87,12 +93,21 @@ export default function OrdersPage() {
                 </summary>
                 <div className="border-t border-zinc-200 p-5 dark:border-zinc-800">
                   <OrderDetails order={order} />
-                  <Link
-                    to={`/orders/${order.number}`}
-                    className="link mt-4 inline-block text-sm"
-                  >
-                    Open order page
-                  </Link>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      onClick={() => buyAgain(order)}
+                    >
+                      Buy again
+                    </button>
+                    <Link
+                      to={`/orders/${order.number}`}
+                      className="btn-secondary"
+                    >
+                      Track or return
+                    </Link>
+                  </div>
                 </div>
               </details>
             </li>

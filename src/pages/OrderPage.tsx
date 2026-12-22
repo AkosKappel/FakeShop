@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { LuCircleCheck, LuCopy } from 'react-icons/lu';
+import { LuCircleCheck, LuCopy, LuShoppingBag } from 'react-icons/lu';
 
 import OrderDetails from '../components/OrderDetails';
-import { deliveryWindow, useOrders } from '../lib/orders';
+import OrderReturns from '../components/OrderReturns';
+import OrderTracking from '../components/OrderTracking';
+import { buyAgain, useOrders } from '../lib/orders';
 import { toast } from '../lib/toast';
 import NotFoundPage from './NotFoundPage';
 
@@ -51,19 +53,26 @@ export default function OrderPage() {
               <LuCopy className="size-4" />
             </button>
           </p>
-          <p>
-            Expected <strong>{deliveryWindow(order)}</strong>
-          </p>
         </div>
       </div>
+      <OrderTracking order={order} now={openedAt} />
       <section className="card p-5 sm:p-6" aria-labelledby="details-heading">
         <h2 id="details-heading" className="mb-4 text-lg font-bold">
           Order details
         </h2>
         <OrderDetails order={order} />
       </section>
+      <OrderReturns order={order} now={openedAt} />
       <div className="flex flex-wrap justify-center gap-3">
-        <Link to="/products" className="btn-primary">
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => buyAgain(order)}
+        >
+          <LuShoppingBag className="size-4" aria-hidden="true" />
+          Buy again
+        </button>
+        <Link to="/products" className="btn-secondary">
           Continue shopping
         </Link>
         <Link to="/orders" className="btn-secondary">

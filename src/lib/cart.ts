@@ -16,6 +16,7 @@ export interface CartLine {
   listPrice: number;
   stock: number;
   quantity: number;
+  returnPolicy?: string;
 }
 
 export function maxQuantity(stock: number): number {
@@ -47,6 +48,7 @@ export function addLine(
       listPrice: product.price,
       stock: product.stock,
       quantity: clampQuantity(quantity, product.stock),
+      returnPolicy: product.returnPolicy,
     },
   ];
 }
@@ -129,8 +131,11 @@ export function addToCartWithToast(product: ProductSummary, quantity = 1) {
   announceAdded(`${product.title} added to your cart`);
 }
 
-/** Adds one of each product that still has stock to spare. */
-export function addAllToCartWithToast(products: ProductSummary[]) {
+/** Adds each product that still has stock to spare, one of each by default. */
+export function addAllToCartWithToast(
+  products: ProductSummary[],
+  quantityOf: (product: ProductSummary) => number = () => 1
+) {
   const addable = products.filter(
     (product) => cart.quantityOf(product.id) < maxQuantity(product.stock)
   );
@@ -141,9 +146,11 @@ export function addAllToCartWithToast(products: ProductSummary[]) {
     });
     return;
   }
-  addable.forEach((product) => cart.add(product));
+  addable.forEach((product) => cart.add(product, quantityOf(product)));
   announceAdded(
-    `${pluralize(addable.length, 'product', 'products')} added to your cart`
+    addable.length === products.length
+      ? `${pluralize(addable.length, 'product', 'products')} added to your cart`
+      : `${addable.length} of ${products.length} products added to your cart, the rest are not available`
   );
 }
 

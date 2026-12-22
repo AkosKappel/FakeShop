@@ -13,6 +13,7 @@ const SUMMARY_FIELDS = [
   'thumbnail',
   'category',
   'availabilityStatus',
+  'returnPolicy',
 ].join(',');
 
 export interface ProductSummary {
@@ -26,6 +27,7 @@ export interface ProductSummary {
   thumbnail: string;
   category: string;
   availabilityStatus: string;
+  returnPolicy?: string;
 }
 
 export interface Review {

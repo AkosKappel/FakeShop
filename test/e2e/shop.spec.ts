@@ -191,6 +191,80 @@ test('checkout validates, places the order and never stores the card', async ({
   await expect(page.getByText(/^FS-/)).toBeVisible();
 });
 
+test('an order can be tracked, returned and bought again', async ({ page }) => {
+  await page.goto('./');
+  // Placed a moment ago, with one product that can be returned and one that cannot.
+  await page.evaluate(() => {
+    const line = { thumbnail: '', stock: 30, quantity: 2 };
+    const order = {
+      number: 'FS-TEST',
+      placedAt: new Date().toISOString(),
+      lines: [
+        {
+          ...line,
+          id: 1,
+          title: 'Mascara',
+          price: 5,
+          listPrice: 5,
+          returnPolicy: 'No return policy',
+        },
+        {
+          ...line,
+          id: 2,
+          title: 'Eyeshadow',
+          price: 10,
+          listPrice: 10,
+          returnPolicy: '7 days return policy',
+        },
+      ],
+      totals: {
+        subtotal: 30,
+        savings: 0,
+        discount: 3,
+        shipping: 4.99,
+        total: 31.99,
+      },
+      promoCode: 'FAKE10',
+      delivery: 'standard',
+      shipping: {
+        email: 'ada@example.com',
+        fullName: 'Ada Lovelace',
+        address: '12 Analytical Street',
+        city: 'London',
+        zip: 'NW1 6XE',
+        country: 'GB',
+      },
+      cardLast4: '4242',
+    };
+    localStorage.setItem('fakeshop:orders', JSON.stringify([order]));
+  });
+  await page.goto('orders/FS-TEST');
+  const tracking = page.getByRole('region', { name: 'Tracking' });
+  await expect(tracking.locator('[aria-current="step"]')).toContainText(
+    'Placed'
+  );
+  await tracking.getByRole('button', { name: /skip to delivery/ }).click();
+  await expect(tracking.locator('[aria-current="step"]')).toContainText(
+    'Delivered'
+  );
+
+  const returns = page.getByRole('region', { name: 'Returns' });
+  await expect(
+    returns.getByRole('checkbox', { name: /Mascara/ })
+  ).toBeDisabled();
+  await returns.getByRole('checkbox', { name: /Eyeshadow/ }).check();
+  await returns.getByLabel('Reason').selectOption('Arrived damaged');
+  await expectNoA11yViolations(page);
+  await returns.getByRole('button', { name: 'Return for $18.00' }).click();
+  await expect(returns).toContainText('Pretend refund of $18.00');
+
+  await page.getByRole('button', { name: 'Buy again' }).click();
+  await expect(cartLink(page)).toHaveAccessibleName('Cart, 4 items');
+
+  await page.goto('orders');
+  await expect(page.getByText('Return requested')).toBeVisible();
+});
+
 test('wishlist saves products', async ({ page }) => {
   await page.goto('products/1');
   await page
