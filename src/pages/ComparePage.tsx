@@ -1,3 +1,4 @@
+import { formatPolicy, pluralize } from '../lib/format';
 import type { ReactNode } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import { LuScale, LuShoppingBag, LuX } from 'react-icons/lu';
@@ -33,7 +34,10 @@ const ROWS: Row[] = [
   {
     label: 'Rating',
     render: (p) => (
-      <Rating rating={p.rating} label={`${p.reviews.length} reviews`} />
+      <Rating
+        rating={p.rating}
+        label={pluralize(p.reviews.length, 'review', 'reviews')}
+      />
     ),
     best: { value: (p) => p.rating, prefer: 'max' },
   },
@@ -52,9 +56,9 @@ const ROWS: Row[] = [
     label: 'Dimensions',
     render: ({ dimensions: d }) => `${d.width} × ${d.height} × ${d.depth} cm`,
   },
-  { label: 'Warranty', render: (p) => p.warrantyInformation },
+  { label: 'Warranty', render: (p) => formatPolicy(p.warrantyInformation) },
   { label: 'Shipping', render: (p) => p.shippingInformation },
-  { label: 'Returns', render: (p) => p.returnPolicy },
+  { label: 'Returns', render: (p) => formatPolicy(p.returnPolicy) },
 ];
 
 function bestIds(products: Product[], best: NonNullable<Row['best']>) {

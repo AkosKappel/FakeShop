@@ -9,7 +9,7 @@
 ![Vitest](https://img.shields.io/badge/tested_with-Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Playwright](https://img.shields.io/badge/e2e-Playwright-2EAD33?logo=playwright&logoColor=white)
 
-FakeShop is a demo online store: search and filter 194 products, save favourites, fill a cart and go through a full checkout. It looks real, but nothing is for sale: no payment is taken and nothing ships. Product data comes from the free [DummyJSON API](https://dummyjson.com/docs/products).
+FakeShop is a demo online store: search and filter products, save favorites, fill a cart and go through a full checkout. It looks real, but nothing is for sale: no payment is taken and nothing ships. Product data comes from the free [DummyJSON API](https://dummyjson.com/docs/products).
 
 **Live demo:** https://fakeshop.akoskappel.dev/
 

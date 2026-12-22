@@ -43,7 +43,7 @@ const FEATURES: { icon: IconType; title: string; text: string }[] = [
   {
     icon: LuSearch,
     title: 'Instant search',
-    text: 'Search 190+ products by name, brand or category, with suggestions as you type.',
+    text: 'Search every product by name, brand or category, with suggestions as you type.',
   },
   {
     icon: LuFilter,
@@ -161,7 +161,7 @@ const STACK: { name: string; version?: PackageName; why: string }[] = [
   {
     name: 'Vite',
     version: 'vite',
-    why: 'Fast dev server and an optimised static build for GitHub Pages.',
+    why: 'Fast dev server and an optimized static build for GitHub Pages.',
   },
   {
     name: 'Vitest and Playwright',

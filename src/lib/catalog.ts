@@ -79,7 +79,7 @@ const CATEGORY_NAMES: Record<string, string> = {
   'womens-dresses': "Women's Dresses",
   'womens-shoes': "Women's Shoes",
   'womens-bags': "Women's Bags",
-  'womens-jewellery': "Women's Jewellery",
+  'womens-jewellery': "Women's Jewelry",
   'womens-watches': "Women's Watches",
   'mens-shirts': "Men's Shirts",
   'mens-shoes': "Men's Shoes",

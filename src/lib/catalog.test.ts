@@ -45,7 +45,7 @@ describe('prices', () => {
 
 describe('categoryName', () => {
   it('uses proper names and falls back to title case', () => {
-    expect(categoryName('womens-jewellery')).toBe("Women's Jewellery");
+    expect(categoryName('womens-jewellery')).toBe("Women's Jewelry");
     expect(categoryName('home-decoration')).toBe('Home Decoration');
     expect(categoryName('new-thing')).toBe('New Thing');
   });

@@ -30,6 +30,13 @@ export function pluralize(count: number, singular: string, plural: string) {
   return `${count} ${plurals.select(count) === 'one' ? singular : plural}`;
 }
 
+/** "3 months warranty" → "3-month warranty", as the product data spells it both ways. */
+export const formatPolicy = (policy: string) =>
+  policy.replace(
+    /^(\d+) (day|week|month|year)s?(?= (?:return|warranty))/,
+    '$1-$2'
+  );
+
 /** "GB" → 🇬🇧: each letter maps to a regional indicator symbol. */
 export function flagEmoji(regionCode: string): string {
   return String.fromCodePoint(

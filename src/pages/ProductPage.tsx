@@ -33,7 +33,7 @@ import {
   isLowStock,
   isOnSale,
 } from '../lib/catalog';
-import { formatPrice, pluralize } from '../lib/format';
+import { formatPolicy, formatPrice, pluralize } from '../lib/format';
 import { markViewed, pickByIds, useRecentlyViewed } from '../lib/lists';
 import { useOwnReview } from '../lib/reviews';
 import { toast } from '../lib/toast';
@@ -121,8 +121,8 @@ function ProductDetails({
 
   const facts = [
     { icon: LuTruck, text: product.shippingInformation },
-    { icon: LuShieldCheck, text: product.warrantyInformation },
-    { icon: LuRotateCcw, text: product.returnPolicy },
+    { icon: LuShieldCheck, text: formatPolicy(product.warrantyInformation) },
+    { icon: LuRotateCcw, text: formatPolicy(product.returnPolicy) },
   ];
 
   return (
