@@ -1,4 +1,5 @@
 import { cartSummary, roundCents, type CartLine } from './cart';
+import type { ShippingAddress } from './orders';
 import { createLocalStore } from './store';
 
 export const FREE_SHIPPING_THRESHOLD = 50;
@@ -9,6 +10,14 @@ export const DELIVERY_METHODS = {
 } as const;
 
 export type DeliveryMethod = keyof typeof DELIVERY_METHODS;
+
+/** The fields of the checkout page. */
+export interface CheckoutForm extends ShippingAddress {
+  delivery: DeliveryMethod;
+  cardNumber: string;
+  expiry: string;
+  cvv: string;
+}
 
 const PROMO_CODES: Record<
   string,
