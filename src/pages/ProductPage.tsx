@@ -128,7 +128,6 @@ function ProductDetails({
   return (
     <div className="space-y-14 pb-20 lg:pb-0">
       <title>{`${product.title} | FakeShop`}</title>
-      <meta name="description" content={product.description} />
 
       <div>
         <Breadcrumbs
