@@ -32,7 +32,7 @@ const meta = (name) =>
   new RegExp(`(<meta\\s+(?:name|property)="${name}"\\s+content=")[^"]*(")`);
 const canonical = /(<link rel="canonical" href=")[^"]*(")/;
 
-function render({ path, title, description, image, noindex }) {
+function render({ path, title, description, image }) {
   const fields = [
     [/(<title>)[^<]*(<\/title>)/, title],
     [canonical, SITE + path],
@@ -48,13 +48,10 @@ function render({ path, title, description, image, noindex }) {
         ]
       : []),
   ];
-  const html = fields.reduce(
-    (result, [pattern, value]) => fill(result, pattern, value),
+  return fields.reduce(
+    (html, [pattern, value]) => fill(html, pattern, value),
     shell
   );
-  return noindex
-    ? html.replace('</head>', '<meta name="robots" content="noindex" /></head>')
-    : html;
 }
 
 const page = (path, name, description, image) => ({
@@ -113,10 +110,7 @@ const personalPages = [
   page('account', 'Sign in', 'Sign in to FakeShop with a demo account.'),
 ];
 
-for (const entry of [
-  ...publicPages,
-  ...personalPages.map((personal) => ({ ...personal, noindex: true })),
-]) {
+for (const entry of [...publicPages, ...personalPages]) {
   const file = new URL(`${entry.path}.html`, dist);
   await mkdir(new URL('.', file), { recursive: true });
   await writeFile(file, render(entry));

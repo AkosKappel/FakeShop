@@ -11,12 +11,6 @@ test('product pages have their own title and link preview', async ({
   expect(html).toMatch(/og:image"\s+content="https:\/\/cdn\.dummyjson\.com/);
 });
 
-test('personal pages stay out of search engines', async ({ request }) => {
-  const noindex = '<meta name="robots" content="noindex" />';
-  expect(await (await request.get('cart')).text()).toContain(noindex);
-  expect(await (await request.get('products/1')).text()).not.toContain(noindex);
-});
-
 test('the sitemap lists the shop but no personal pages', async ({
   request,
 }) => {
