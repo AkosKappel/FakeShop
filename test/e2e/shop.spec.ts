@@ -120,6 +120,33 @@ test('add to cart, change quantity, remove and undo', async ({ page }) => {
   await expect(cartLink(page)).toHaveAccessibleName('Cart, 3 items');
 });
 
+test('a quantity can be cleared and typed again', async ({ page }) => {
+  await page.goto('products/1');
+  const quantity = page.getByRole('spinbutton', { name: 'Quantity' }).first();
+  await quantity.fill('');
+  await expect(quantity).toHaveValue('');
+  await quantity.pressSequentially('5');
+  await expect(quantity).toHaveValue('5');
+
+  await quantity.fill('');
+  await quantity.blur();
+  await expect(quantity).toHaveValue('5');
+});
+
+test('opening a product moves the focus into the new page', async ({
+  page,
+}) => {
+  await page.goto('products?q=mascara');
+  await page
+    .getByRole('link', { name: 'Essence Mascara Lash Princess' })
+    .first()
+    .click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Essence Mascara Lash Princess'
+  );
+  await expect(page.locator('main:focus, main h1:focus')).toHaveCount(1);
+});
+
 test('out of stock products cannot be added', async ({ page }) => {
   await page.goto('products/117');
   await expect(

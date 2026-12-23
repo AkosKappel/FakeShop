@@ -10,7 +10,10 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import Toaster from '../components/Toaster';
 
-/** Moves focus to the new page's heading so screen readers announce it. */
+/**
+ * Moves focus to the new page's heading so screen readers announce it, or to the
+ * page itself while the heading is still loading.
+ */
 function useFocusHeadingOnNavigate() {
   const { pathname } = useLocation();
   const firstRender = useRef(true);
@@ -20,7 +23,9 @@ function useFocusHeadingOnNavigate() {
       firstRender.current = false;
       return;
     }
-    const heading = document.querySelector<HTMLElement>('main h1');
+    const heading =
+      document.querySelector<HTMLElement>('main h1') ??
+      document.getElementById('main');
     if (heading) {
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
@@ -50,7 +55,7 @@ export default function Layout() {
       <Header />
       <main
         id="main"
-        className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:py-8 [&_h1]:outline-none"
+        className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 outline-none sm:py-8 [&_h1]:outline-none"
       >
         <Outlet />
       </main>

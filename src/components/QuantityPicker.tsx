@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { LuMinus, LuPlus } from 'react-icons/lu';
 
 import { clampQuantity, maxQuantity } from '../lib/cart';
@@ -16,6 +17,8 @@ export default function QuantityPicker({
   label,
 }: QuantityPickerProps) {
   const max = maxQuantity(stock);
+  // Lets the field stay empty while a new number is typed; the quantity itself does not change.
+  const [cleared, setCleared] = useState(false);
   return (
     <div
       role="group"
@@ -36,11 +39,16 @@ export default function QuantityPicker({
         inputMode="numeric"
         min={1}
         max={max}
-        value={quantity}
+        value={cleared ? '' : quantity}
         aria-label="Quantity"
-        onChange={(event) =>
-          onChange(clampQuantity(event.target.valueAsNumber, stock))
-        }
+        onChange={(event) => {
+          const empty = event.target.value === '';
+          setCleared(empty);
+          if (!empty) {
+            onChange(clampQuantity(event.target.valueAsNumber, stock));
+          }
+        }}
+        onBlur={() => setCleared(false)}
         className="w-10 [appearance:textfield] bg-transparent text-center text-sm font-semibold tabular-nums focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
       />
       <button
