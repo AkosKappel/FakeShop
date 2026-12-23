@@ -16,7 +16,7 @@ const { products } = JSON.parse(
   await readFile(new URL('data/products.json', dist), 'utf8')
 );
 
-const escape = (text) =>
+const escapeHtml = (text) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** Replaces what `pattern` matches between its two groups, and fails when index.html has changed. */
@@ -24,7 +24,7 @@ function fill(html, pattern, value) {
   if (!pattern.test(html)) throw new Error(`index.html has no ${pattern}`);
   return html.replace(
     pattern,
-    (_, before, after) => before + escape(value) + after
+    (_, before, after) => before + escapeHtml(value) + after
   );
 }
 
