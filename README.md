@@ -81,7 +81,7 @@ pnpm dev
 
 - **Unit tests** (`src/lib/*.test.ts`, Vitest): prices and discounts, URL filters, search, sorting and paging, cart rules (stock limits, merging, undo, tab sync) and checkout rules (card checksum, expiry, delivery costs, promo codes, business days), order tracking and returns, and the fallback to the saved catalog.
 - **End-to-end tests** (`test/e2e`, Playwright): run on the production build in a desktop and a phone browser, with DummyJSON served from fixtures, so they are fast and stable. They cover search, filters, product pages, the cart with undo, promo codes, the full checkout (including a check that no card number reaches `localStorage`), order tracking and returns, reviews, offline use, the prerendered pages, the wishlist, comparison, demo sign-in (including a check that sensitive profile fields are not stored), tab sync, the theme, the mobile menu, quick find and 404 pages, with axe accessibility checks.
-- **Lighthouse** (`lighthouserc.json`, Lighthouse CI): desktop runs on five pages. CI fails below 100 for accessibility, best practices and SEO, and below 85 for performance (it calls the live API); the reports are kept as a workflow artifact.
+- **Lighthouse** (`lighthouserc.json`, Lighthouse CI): desktop runs on five pages. CI fails below 100 for accessibility, best practices and SEO, and below 85 for performance (it calls the live API). The cart is `noindex` on purpose, which alone lowers its SEO score to 66, so that is its limit; the reports are kept as a workflow artifact.
 
 ```bash
 pnpm build
