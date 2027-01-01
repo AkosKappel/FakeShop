@@ -10,7 +10,12 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(SHOP)
-      .then((cache) => cache.addAll(FILES))
+      // Past the browser's own cache, which can still hold the page of the previous build.
+      .then((cache) =>
+        cache.addAll(
+          FILES.map((file) => new Request(file, { cache: 'no-cache' }))
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
