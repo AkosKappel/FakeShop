@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   Link,
   isRouteErrorResponse,
@@ -8,11 +9,17 @@ import { LuRotateCcw, LuTriangleAlert } from 'react-icons/lu';
 
 import EmptyState from '../components/EmptyState';
 import { isNotFound } from '../lib/api';
+import { PageScriptError, reloadOnce } from '../lib/pageScript';
 import NotFoundPage from './NotFoundPage';
 
 export default function ErrorPage() {
   const error = useRouteError();
   const revalidator = useRevalidator();
+  const scriptMissing = error instanceof PageScriptError;
+
+  useEffect(() => {
+    if (error instanceof PageScriptError) reloadOnce();
+  }, [error]);
 
   if (
     isNotFound(error) ||
@@ -35,7 +42,12 @@ export default function ErrorPage() {
             <button
               type="button"
               className="btn-primary"
-              onClick={() => revalidator.revalidate()}
+              // Loading the data again does not fetch a missing script.
+              onClick={() =>
+                scriptMissing
+                  ? window.location.reload()
+                  : revalidator.revalidate()
+              }
               disabled={revalidator.state === 'loading'}
             >
               <LuRotateCcw className="size-4" aria-hidden="true" />
@@ -48,7 +60,9 @@ export default function ErrorPage() {
         }
       >
         <p>
-          The product data comes from a free public API, which did not answer.
+          {scriptMissing
+            ? 'A part of the shop did not load.'
+            : 'The product data comes from a free public API, which did not answer.'}{' '}
           Check your connection and try again.
         </p>
       </EmptyState>

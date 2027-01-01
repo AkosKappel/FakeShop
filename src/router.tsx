@@ -4,6 +4,7 @@ import { createBrowserRouter, Navigate } from 'react-router';
 import Layout from './layouts/Layout';
 import { getCatalog, getProduct, getProducts } from './lib/api';
 import { compareStore } from './lib/lists';
+import { loadPageScript } from './lib/pageScript';
 import CartPage from './pages/CartPage';
 import CategoriesPage from './pages/CategoriesPage';
 import ErrorPage from './pages/ErrorPage';
@@ -18,7 +19,7 @@ const catalogLoader = async () => ({ catalog: await getCatalog() });
 
 // Pages off the browsing path load on demand; the checkout chunk carries React Hook Form.
 const lazyPage = (load: () => Promise<{ default: ComponentType }>) => () =>
-  load().then((module) => ({ Component: module.default }));
+  loadPageScript(load).then((module) => ({ Component: module.default }));
 
 export const router = createBrowserRouter(
   [
@@ -69,7 +70,7 @@ export const router = createBrowserRouter(
             {
               path: 'account',
               lazy: () =>
-                import('./pages/AccountPage').then(
+                loadPageScript(() => import('./pages/AccountPage')).then(
                   ({ default: Component, loader, action }) => ({
                     Component,
                     loader,

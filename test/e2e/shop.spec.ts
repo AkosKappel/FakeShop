@@ -86,6 +86,30 @@ test('a category opened from a later page starts at its first page', async ({
   await expect(page).toHaveURL(/\/category\/smartphones\?sort=price-asc$/);
 });
 
+test('a page whose script is gone after a deploy reloads once', async ({
+  page,
+}) => {
+  await page.goto('./');
+  let reloads = 0;
+  page.on('load', () => (reloads += 1));
+  const script = /\/assets\/AboutPage-.*\.js$/;
+  await page.route(script, (route) => route.fulfill({ status: 404 }));
+  const about = page.getByRole('heading', { level: 1, name: /About/ });
+  await page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: 'About FakeShop' })
+    .click();
+
+  const retry = page.getByRole('button', { name: 'Try again' });
+  await expect.poll(() => reloads).toBe(1);
+  await expect(retry).toBeVisible();
+  expect(reloads).toBe(1);
+
+  await page.unroute(script);
+  await retry.click();
+  await expect(about).toBeVisible();
+});
+
 test('an unknown product shows a not found page', async ({ page }) => {
   await page.goto('products/9999');
   await expect(
