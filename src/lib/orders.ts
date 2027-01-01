@@ -117,8 +117,9 @@ export function trackingSteps(order: Order, now: number): TrackingStep[] {
   return steps.map(({ label, at }) => ({
     label,
     at: at > delivered ? delivered : at,
-    // An order the visitor just marked as delivered can be newer than `now`.
-    done: Boolean(order.deliveredAt) || at.getTime() <= now,
+    // `now` is when the page was opened. An order placed since then in another tab, or just marked
+    // as delivered, can be newer.
+    done: Boolean(order.deliveredAt) || at <= placed || at.getTime() <= now,
   }));
 }
 

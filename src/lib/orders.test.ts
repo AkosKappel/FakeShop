@@ -59,6 +59,10 @@ describe('tracking', () => {
     );
   });
 
+  it('counts an order newer than the open page as placed', () => {
+    expect(orderStatus(order, at(9, 9))).toBe('Placed');
+  });
+
   it('finishes every step at once when the wait is skipped', () => {
     const deliveredAt = new Date(2026, 9, 9, 10, 5);
     const skipped = { ...order, deliveredAt: deliveredAt.toISOString() };
