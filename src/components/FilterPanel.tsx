@@ -32,7 +32,10 @@ export default function FilterPanel({
   const brandCounts = countBy(pool, (p) => p.brand);
   const categoryCounts = countBy(pool, (p) => p.category);
   const visibleBrands = showAllBrands ? brands : brands.slice(0, BRANDS_SHOWN);
-  const query = params.toString() ? `?${params}` : '';
+  // Another category is another list, so it starts at its first page.
+  const kept = new URLSearchParams(params);
+  kept.delete('page');
+  const query = kept.size > 0 ? `?${kept}` : '';
 
   const applyPrice = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

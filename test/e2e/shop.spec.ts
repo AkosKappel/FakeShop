@@ -75,6 +75,17 @@ test('filters and sorting live in the URL and can be cleared', async ({
   await expectNoA11yViolations(page);
 });
 
+test('a category opened from a later page starts at its first page', async ({
+  page,
+}, testInfo) => {
+  await page.goto('products?sort=price-asc&page=2');
+  if (testInfo.project.name === 'mobile') {
+    await page.getByRole('button', { name: 'Filters' }).click();
+  }
+  await page.getByRole('link', { name: /^Smartphones ?\d+$/ }).click();
+  await expect(page).toHaveURL(/\/category\/smartphones\?sort=price-asc$/);
+});
+
 test('an unknown product shows a not found page', async ({ page }) => {
   await page.goto('products/9999');
   await expect(
